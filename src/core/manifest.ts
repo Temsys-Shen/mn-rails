@@ -21,7 +21,7 @@ export interface AddonManifest {
   marginnote_version_min: string;
   panel: string;
   icon?: string;
-  immersiveOnly: true;
+  immersiveOnly?: boolean;
   events?: string[];
   cardCommands?: unknown[];
   [key: string]: unknown;
@@ -58,14 +58,16 @@ export async function readAddonManifest(
       file,
     ),
     panel: requireString(object.panel, "panel", file),
-    immersiveOnly: true,
   };
 
-  if (object.immersiveOnly !== true) {
+  if (object.immersiveOnly !== undefined && typeof object.immersiveOnly !== "boolean") {
     fail(
-      `${file} 的 immersiveOnly 必须为 true`,
-      "网页面板只在沉浸模式下运行，清单必须显式声明 immersiveOnly。",
+      `${file} 的 immersiveOnly 必须是布尔值`,
+      "省略该字段时由 MarginNote 决定面板的显示时机。",
     );
+  }
+  if (typeof object.immersiveOnly === "boolean") {
+    manifest.immersiveOnly = object.immersiveOnly;
   }
 
   if (manifest.panel !== ADDON_ENTRY) {

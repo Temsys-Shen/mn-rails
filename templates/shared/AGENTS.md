@@ -25,7 +25,7 @@
 └── vite.config.ts      Vite 配置
 ```
 
-`mnaddon.json` 声明插件标识、名称、版本、入口与事件。`template/template.json` 决定插件在场景界面中的入口，`template/localizations.json` 提供场景模板名称的本地化内容。`native/` 目录只出现在混合形态中，纯面板形态不包含该目录。
+`mnaddon.json` 声明插件标识、名称、版本、入口与事件。`immersiveOnly` 字段可选，省略时由 MarginNote 决定面板的显示时机，写为 `false` 时面板不再限定沉浸模式。`template/template.json` 决定插件在场景界面中的入口，`template/localizations.json` 提供场景模板名称的本地化内容。`native/` 目录只出现在混合形态中，纯面板形态不包含该目录。
 
 # 开发细节
 

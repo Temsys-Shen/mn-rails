@@ -92,7 +92,7 @@ describe("initProject", () => {
     expect(gitignore).toContain("node_modules/");
     expect(viteConfig).toContain("__MN_NATIVE_BRIDGE__: false");
     expect(viteConfig).not.toContain("__PROJECT_HAS_NATIVE_BRIDGE__");
-    expect(agents).toContain("# MarginNote 插件开发工程");
+    expect(agents).toContain("# 工程定位");
     expect(agents).toContain("https://dev.marginnote.com.cn/llms.txt");
     expect(agents).toContain("https://dev.marginnote.com.cn/mcp");
     expect(agents).toContain("mn-docs");
@@ -102,7 +102,7 @@ describe("initProject", () => {
     expect(agents).toContain("cardCommands");
     expect(agents).toContain("events");
     expect(agents).toContain("mn.call");
-    expect(agents).not.toContain("Objective-C");
+    expect(agents).toContain("JavaScriptCore");
     expect(mcpConfig).toEqual({
       mcpServers: {
         "mn-docs": {

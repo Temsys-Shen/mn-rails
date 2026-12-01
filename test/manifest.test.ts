@@ -54,9 +54,28 @@ describe("readAddonManifest", () => {
     await expect(readAddonManifest(dir)).rejects.toThrow("panel");
   });
 
-  it("拒绝未声明 immersiveOnly 的清单", async () => {
+  it("接受省略 immersiveOnly 的清单", async () => {
+    const { immersiveOnly: _omitted, ...withoutImmersive } = manifest;
+    const dir = await project({
+      "mnaddon.json": JSON.stringify(withoutImmersive),
+      "index.html": "<html></html>",
+    });
+    const result = await readAddonManifest(dir);
+    expect(result.manifest.immersiveOnly).toBeUndefined();
+  });
+
+  it("保留显式声明的 immersiveOnly", async () => {
     const dir = await project({
       "mnaddon.json": JSON.stringify({ ...manifest, immersiveOnly: false }),
+      "index.html": "<html></html>",
+    });
+    const result = await readAddonManifest(dir);
+    expect(result.manifest.immersiveOnly).toBe(false);
+  });
+
+  it("拒绝非布尔值的 immersiveOnly", async () => {
+    const dir = await project({
+      "mnaddon.json": JSON.stringify({ ...manifest, immersiveOnly: "true" }),
       "index.html": "<html></html>",
     });
     await expect(readAddonManifest(dir)).rejects.toThrow("immersiveOnly");

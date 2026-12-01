@@ -33,17 +33,13 @@ describe("isDirectoryEmpty", () => {
     await expect(isDirectoryEmpty(dir)).resolves.toBe(true);
   });
 
-  it("存在可见文件时返回非空", async () => {
-    const dir = await temporaryDirectory();
-    await writeFile(join(dir, "README.md"), "existing\n");
+  it("存在可见内容时返回非空", async () => {
+    const fileDir = await temporaryDirectory();
+    await writeFile(join(fileDir, "README.md"), "existing\n");
+    await expect(isDirectoryEmpty(fileDir)).resolves.toBe(false);
 
-    await expect(isDirectoryEmpty(dir)).resolves.toBe(false);
-  });
-
-  it("存在可见目录时返回非空", async () => {
-    const dir = await temporaryDirectory();
-    await mkdir(join(dir, "src"));
-
-    await expect(isDirectoryEmpty(dir)).resolves.toBe(false);
+    const dirDir = await temporaryDirectory();
+    await mkdir(join(dirDir, "src"));
+    await expect(isDirectoryEmpty(dirDir)).resolves.toBe(false);
   });
 });

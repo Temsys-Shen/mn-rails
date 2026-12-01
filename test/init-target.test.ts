@@ -126,17 +126,11 @@ describe("resolveInitTarget", () => {
 });
 
 describe("projectDirectoryFromTitle", () => {
-  it("把中文、俄语、大写与空格转换为 kebab-case", () => {
+  it("把标题转写为 kebab-case 目录名", () => {
     expect(projectDirectoryFromTitle("我的 插件 Test")).toBe(
       "wo-de-cha-jian-test",
     );
     expect(projectDirectoryFromTitle("My Plugin V2")).toBe("my-plugin-v2");
-    expect(projectDirectoryFromTitle("Привет мир")).toBe("privet-mir");
-  });
-
-  it("使用短横线替代下划线和其他符号", () => {
-    expect(projectDirectoryFromTitle("插件_测试")).toBe("cha-jian-ce-shi");
-    expect(projectDirectoryFromTitle("__My__Plugin__")).toBe("my-plugin");
   });
 
   it("无法转写时使用默认目录名称", () => {

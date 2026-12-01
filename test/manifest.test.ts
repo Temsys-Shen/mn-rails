@@ -22,7 +22,6 @@ const manifest = {
   title: "Example",
   version: "0.1.0",
   marginnote_version_min: "4.5.0",
-  immersiveOnly: true,
   panel: "index.html",
 };
 
@@ -52,33 +51,6 @@ describe("readAddonManifest", () => {
       "web/index.html": "<html></html>",
     });
     await expect(readAddonManifest(dir)).rejects.toThrow("panel");
-  });
-
-  it("接受省略 immersiveOnly 的清单", async () => {
-    const { immersiveOnly: _omitted, ...withoutImmersive } = manifest;
-    const dir = await project({
-      "mnaddon.json": JSON.stringify(withoutImmersive),
-      "index.html": "<html></html>",
-    });
-    const result = await readAddonManifest(dir);
-    expect(result.manifest.immersiveOnly).toBeUndefined();
-  });
-
-  it("保留显式声明的 immersiveOnly", async () => {
-    const dir = await project({
-      "mnaddon.json": JSON.stringify({ ...manifest, immersiveOnly: false }),
-      "index.html": "<html></html>",
-    });
-    const result = await readAddonManifest(dir);
-    expect(result.manifest.immersiveOnly).toBe(false);
-  });
-
-  it("拒绝非布尔值的 immersiveOnly", async () => {
-    const dir = await project({
-      "mnaddon.json": JSON.stringify({ ...manifest, immersiveOnly: "true" }),
-      "index.html": "<html></html>",
-    });
-    await expect(readAddonManifest(dir)).rejects.toThrow("immersiveOnly");
   });
 
   it("拒绝越出包目录的图标", async () => {

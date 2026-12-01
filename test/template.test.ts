@@ -13,7 +13,6 @@ const manifest: AddonManifest = {
   title: "Example",
   version: "0.1.0",
   marginnote_version_min: "4.5.0",
-  immersiveOnly: true,
   panel: "index.html",
 };
 
